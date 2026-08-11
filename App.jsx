@@ -8,6 +8,12 @@ import React, { useState, useMemo, useEffect } from "react";
    For personal insight and entertainment only. Not gambling advice.
    ========================================================================== */
 
+// --- EDIT ME AFTER DEPLOY ---------------------------------------------------
+// Paste your GitHub repo's README link here so the "SEED block" link in the
+// Draw log opens the real instructions. Example:
+//   https://github.com/yourname/fantasy5-odds-lab#updating-after-the-first-deploy
+const README_URL = "https://github.com/YOUR-USERNAME/fantasy5-odds-lab#updating-after-the-first-deploy";
+
 // --- Seed: 365 REAL CA Fantasy 5 draws, Aug 11 2025 - Aug 10 2026 -----------
 // Source: LotteryUSA CSV (unofficial). Verify against calottery.com.
 // Format per line: YYYY-MM-DD,n-n-n-n-n
@@ -541,7 +547,7 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <p><b>The one true thing.</b> Fantasy 5 is pari-mutuel and returns about 50¢ of every $1 to players as prizes. Over time, playing costs money — that’s the design. This app is a personal sandbox for curiosity, built to be honest. Not gambling advice. Verify numbers and prizes at calottery.com.</p>
+        <p><b>The one true thing.</b> Fantasy 5 is pari-mutuel and returns about 50¢ of every $1 to players as prizes. Over time, playing costs money — that’s the design. This app is a personal sandbox for curiosity, built to be honest. Not gambling advice. Verify numbers and prizes at <a className="link" href="https://www.calottery.com/en/draw-games/fantasy-5" target="_blank" rel="noopener noreferrer">calottery.com</a>.</p>
       </footer>
     </div>
   );
@@ -603,7 +609,7 @@ function PickForMe() {
 
       {pick ? (
         <>
-          <div className="balls big">{pick.map((n) => <Ball key={n} n={n} tone="signal" />)}</div>
+          <div className="balls big pickRow">{pick.map((n) => <Ball key={n} n={n} tone="signal" />)}</div>
           <p className="why">{why}</p>
           <div className="verdict">
             Odds for these 5 numbers: <b>1 in 575,757</b>. Same as any other 5. The two buttons above produce the exact same chance — the only difference is the story.
@@ -685,6 +691,10 @@ function DrawLog({ draws, setDraws }) {
     setVals(["","","","",""]);
   }
 
+  function removeDraw(dateToRemove) {
+    setDraws(draws.filter((d) => d.date !== dateToRemove));
+  }
+
   const recent = draws.slice().reverse();
   const shown = showAll ? recent : recent.slice(0, 12);
 
@@ -702,7 +712,7 @@ function DrawLog({ draws, setDraws }) {
         </div>
         {err ? <div className="err">{err}</div> : null}
         <button className="bigBtn" onClick={addDraw}>Add this draw</button>
-        <p className="hint">Added draws update every stat instantly. To make them permanent across the app, see the note in the README about the SEED block.</p>
+        <p className="hint">Added draws update every stat instantly, but reset if you close the app. To make them permanent, see <a className="link" href={README_URL} target="_blank" rel="noopener noreferrer">the README’s note on the SEED block</a>.</p>
       </Section>
 
       <Section eyebrow={`${draws.length} draws on file`} title="Draw history">
@@ -711,6 +721,7 @@ function DrawLog({ draws, setDraws }) {
             <div className="logRow" key={d.date}>
               <span className="logDate">{prettyDate(d.date)}</span>
               <span className="logNums">{d.nums.map((n)=><Ball key={n} n={n} />)}</span>
+              <button className="delBtn" onClick={()=>removeDraw(d.date)} aria-label={`Remove draw from ${prettyDate(d.date)}`}>×</button>
             </div>
           ))}
         </div>

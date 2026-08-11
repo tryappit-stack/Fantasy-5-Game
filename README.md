@@ -39,6 +39,14 @@ npm run dev
   Vercel auto-redeploys in about a minute.
 - To make added draws permanent: in the app, open "Show all draws," and paste new
   lines into the `SEED` block near the top of `App.jsx` in the format `YYYY-MM-DD,n-n-n-n-n`.
+  Adding a draw in the app is instant but temporary (it resets when you reload); editing the
+  `SEED` block is what makes it permanent.
+
+## One-time edit: point the in-app README link at your repo
+Near the top of `App.jsx` there's a line `const README_URL = "...YOUR-USERNAME..."`.
+After you create your GitHub repo, replace `YOUR-USERNAME` with your actual GitHub
+username (and the repo name if you changed it) so the "SEED block" link inside the
+app's Draw log opens this file. Commit, and Vercel redeploys.
 
 ## Icon / PWA files (must be at the repo root AND in public/)
 `icon-180.png`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest`, `styles.css`,

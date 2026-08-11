@@ -42,6 +42,20 @@ body{margin:0}
 .ball.signal{border-color:var(--signal);color:var(--signal)}
 .counts{font-family:var(--mono);font-size:14px;color:var(--dim);margin-bottom:10px}
 
+/* Pick result: always one line — five balls share the row and shrink to fit */
+.balls.big.pickRow{flex-wrap:nowrap;gap:8px}
+.balls.big.pickRow .ball{flex:1 1 0;min-width:0;font-size:22px}
+
+/* Inline hyperlinks */
+.link{color:var(--signal);text-decoration:underline;text-underline-offset:2px}
+.link:active{opacity:.7}
+
+/* Remove-draw button in the history list */
+.delBtn{flex:0 0 auto;width:36px;height:36px;margin-left:6px;border-radius:9px;
+  border:1px solid var(--line);background:#0c1620;color:var(--dim);
+  font-size:22px;line-height:1;cursor:pointer}
+.delBtn:active{border-color:var(--warn);color:var(--warn)}
+
 .debunk{background:rgba(255,178,62,.08);border-left:3px solid var(--warn);border-radius:8px;
   padding:12px 14px;font-size:16px;color:#f2ddb6;margin:8px 0 0}
 .debunk b{color:var(--warn)}
@@ -80,9 +94,9 @@ table.odds .mono,.mono{font-family:var(--mono)}
 
 .logList{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
 .logRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line)}
-.logDate{color:var(--dim);font-size:15px;flex:0 0 auto}
-.logNums{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.logNums .ball{min-width:40px;height:40px;font-size:17px}
+.logDate{color:var(--dim);font-size:14px;flex:0 0 auto;white-space:nowrap}
+.logNums{display:flex;gap:5px;flex-wrap:nowrap;justify-content:flex-end;flex:1 1 auto;min-width:0}
+.logNums .ball{min-width:34px;width:34px;height:34px;font-size:15px;border-radius:9px}
 
 .netBox{margin-top:16px;border-radius:14px;padding:16px;text-align:center;border:1px solid var(--line)}
 .netBox.up{background:#0f2a1d;border-color:var(--signal)}
